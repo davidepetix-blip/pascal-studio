@@ -2,7 +2,7 @@ import { handleMintPascalRequest } from '@mint/pascal-plugin/server'
 import { resolvePublicUrl } from '@/lib/public-url'
 
 export const runtime = 'nodejs'
-export const dynamic = 'force-dynamic'
+export const dynamic = 'force-static'
 
 const route = (request: Request) =>
   handleMintPascalRequest(request, { origin: resolvePublicUrl(request) })

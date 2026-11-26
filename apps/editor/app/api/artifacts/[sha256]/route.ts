@@ -7,7 +7,7 @@ import {
 } from '@/lib/scene-api-security'
 import { isArtifactShared } from '@/lib/scene-sharing'
 
-export const dynamic = 'force-dynamic'
+export const dynamic = 'force-static'
 
 export function OPTIONS(request: Request) {
   return sceneApiPreflight(request)
