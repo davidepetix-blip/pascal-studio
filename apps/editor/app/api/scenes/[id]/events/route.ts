@@ -6,8 +6,12 @@ import {
 } from '@/lib/scene-api-security'
 import { getSceneOperations } from '@/lib/scene-store-server'
 
-export const dynamic = 'force-dynamic'
+export const dynamic = 'force-static'
 export const runtime = 'nodejs'
+
+export function generateStaticParams() {
+  return []
+}
 
 type RouteParams = { params: Promise<{ id: string }> }
 

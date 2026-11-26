@@ -2,7 +2,11 @@ import { sceneApiJson, validateRateLimit } from '@/lib/scene-api-security'
 import { isSceneShared } from '@/lib/scene-sharing'
 import { getSceneOperations } from '@/lib/scene-store-server'
 
-export const dynamic = 'force-dynamic'
+export const dynamic = 'force-static'
+
+export function generateStaticParams() {
+  return []
+}
 
 type RouteParams = { params: Promise<{ id: string }> }
 

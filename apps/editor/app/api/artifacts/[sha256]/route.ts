@@ -9,6 +9,10 @@ import { isArtifactShared } from '@/lib/scene-sharing'
 
 export const dynamic = 'force-static'
 
+export function generateStaticParams() {
+  return []
+}
+
 export function OPTIONS(request: Request) {
   return sceneApiPreflight(request)
 }

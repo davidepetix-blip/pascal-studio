@@ -7,7 +7,11 @@ import {
 import { getSceneOperations } from '@/lib/scene-store-server'
 import { readSceneThumbnail, sceneThumbnailUrl, writeSceneThumbnail } from '@/lib/scene-thumbnails'
 
-export const dynamic = 'force-dynamic'
+export const dynamic = 'force-static'
+
+export function generateStaticParams() {
+  return []
+}
 
 const MAX_THUMBNAIL_BYTES = 5 * 1024 * 1024
 type RouteParams = { params: Promise<{ id: string }> }

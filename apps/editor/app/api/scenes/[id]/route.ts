@@ -12,7 +12,11 @@ import { deleteSceneShare } from '@/lib/scene-sharing'
 import { getSceneOperations } from '@/lib/scene-store-server'
 import { deleteSceneThumbnail, sceneThumbnailUrl } from '@/lib/scene-thumbnails'
 
-export const dynamic = 'force-dynamic'
+export const dynamic = 'force-static'
+
+export function generateStaticParams() {
+  return []
+}
 
 type RouteParams = { params: Promise<{ id: string }> }
 

@@ -3,7 +3,11 @@ import { guardSceneApiRequest, sceneApiJson, sceneApiPreflight } from '@/lib/sce
 import { isSceneShared, setSceneShared } from '@/lib/scene-sharing'
 import { getSceneOperations } from '@/lib/scene-store-server'
 
-export const dynamic = 'force-dynamic'
+export const dynamic = 'force-static'
+
+export function generateStaticParams() {
+  return []
+}
 
 type RouteParams = { params: Promise<{ id: string }> }
 const shareSchema = z.object({ shared: z.boolean() })
