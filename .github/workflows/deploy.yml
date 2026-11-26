@@ -52,21 +52,14 @@ jobs:
           GITHUB_PAGES: "1"
         run: bun run build
 
-      # GitHub Pages serve la 404 personalizzata dalla radice del sito, ma
-      # Next.js la scrive sotto il base path (pascal-studio/404.html). La
-      # copio in radice così il refresh di una rotta client-side (es.
-      # /pascal-studio/project/x) torna alla 404 dell'editor invece che
-      # all'errore generico di Pages.
-      - name: Copy 404 to site root for Pages fallback
-        run: |
-          if [ -f apps/editor/out/pascal-studio/404.html ]; then
-            cp apps/editor/out/pascal-studio/404.html apps/editor/out/404.html
-          fi
-
+      # Con output: 'export' + basePath '/pascal-studio', Next.js scrive i file
+      # statici in out/pascal-studio/. Quella cartella è già la radice del sito
+      # GitHub Pages (servito su /pascal-studio/), quindi la carico direttamente.
+      # La 404 è già in out/pascal-studio/404.html, posizione corretta per Pages.
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: apps/editor/out
+          path: apps/editor/out/pascal-studio
 
   deploy:
     name: Deploy to GitHub Pages
