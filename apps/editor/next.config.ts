@@ -4,10 +4,20 @@ import type { NextConfig } from 'next'
 
 const appDirectory = path.dirname(fileURLToPath(import.meta.url))
 const portableBuild = process.env.PASCAL_PORTABLE_BUILD === '1'
+// GitHub Pages pubblica il sito sotto /pascal-studio/: con GITHUB_PAGES=1 si
+// passa all'esportazione statica con base path, altrimenti l'editor si
+// comporta esattamente come prima (dev e CI invariati).
+const githubPages = process.env.GITHUB_PAGES === '1'
 const nextConfig: NextConfig = {
-  ...(portableBuild
-    ? { output: 'standalone' as const, outputFileTracingRoot: path.join(appDirectory, '../..') }
-    : {}),
+  ...(githubPages
+    ? {
+        basePath: '/pascal-studio',
+        output: 'export' as const,
+        trailingSlash: true,
+      }
+    : portableBuild
+      ? { output: 'standalone' as const, outputFileTracingRoot: path.join(appDirectory, '../..') }
+      : {}),
   logging: {
     browserToTerminal: true,
   },
@@ -80,6 +90,7 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized:
       portableBuild ||
+      githubPages ||
       (process.env.NEXT_PUBLIC_ASSETS_CDN_URL?.startsWith('http://localhost') ?? false),
     remotePatterns: [
       {
