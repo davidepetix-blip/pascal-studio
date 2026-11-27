@@ -47,10 +47,20 @@ jobs:
       # https://pascalorg.github.io/pascal-studio/). Tutto il resto del repo
       # (ci.yml, dev, smoke test, build portatile) non tocca questa variabile
       # ed è invariato.
+      #
+      # Le route API server-side non servono per l'esportazione statica su
+      # GitHub Pages: le spostiamo temporaneamente per evitare errori di build
+      # con output: 'export' (route dinamiche, force-dynamic, generateStaticParams).
+      - name: Move API routes aside for static export
+        run: mv apps/editor/app/api /tmp/api_backup
+
       - name: Build editor
         env:
           GITHUB_PAGES: "1"
         run: bun run build
+
+      - name: Restore API routes
+        run: mv /tmp/api_backup apps/editor/app/api
 
       # Con output: 'export' + basePath '/pascal-studio', Next.js scrive i file
       # statici in out/pascal-studio/. Quella cartella è già la radice del sito
