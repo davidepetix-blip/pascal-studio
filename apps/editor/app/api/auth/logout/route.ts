@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { sessionCookie } from '@/lib/self-host-auth'
 
-export const dynamic = 'force-dynamic'
+export const dynamic = 'force-static'
 
 export function POST(request: Request) {
   // Relative Location: the handler's own request URL names the bind address,

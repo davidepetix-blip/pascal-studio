@@ -10,7 +10,7 @@ export const dynamic = 'force-static'
 export const runtime = 'nodejs'
 
 export function generateStaticParams() {
-  return []
+  return [{ id: 'placeholder' }]
 }
 
 type RouteParams = { params: Promise<{ id: string }> }

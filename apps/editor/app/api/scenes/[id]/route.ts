@@ -15,7 +15,7 @@ import { deleteSceneThumbnail, sceneThumbnailUrl } from '@/lib/scene-thumbnails'
 export const dynamic = 'force-static'
 
 export function generateStaticParams() {
-  return []
+  return [{ id: 'placeholder' }]
 }
 
 type RouteParams = { params: Promise<{ id: string }> }

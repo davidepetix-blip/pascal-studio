@@ -10,7 +10,7 @@ import { readSceneThumbnail, sceneThumbnailUrl, writeSceneThumbnail } from '@/li
 export const dynamic = 'force-static'
 
 export function generateStaticParams() {
-  return []
+  return [{ id: 'placeholder' }]
 }
 
 const MAX_THUMBNAIL_BYTES = 5 * 1024 * 1024

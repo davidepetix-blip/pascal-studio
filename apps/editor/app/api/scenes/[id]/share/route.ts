@@ -6,7 +6,7 @@ import { getSceneOperations } from '@/lib/scene-store-server'
 export const dynamic = 'force-static'
 
 export function generateStaticParams() {
-  return []
+  return [{ id: 'placeholder' }]
 }
 
 type RouteParams = { params: Promise<{ id: string }> }

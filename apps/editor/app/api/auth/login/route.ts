@@ -8,7 +8,7 @@ import {
   verifyPassword,
 } from '@/lib/self-host-auth'
 
-export const dynamic = 'force-dynamic'
+export const dynamic = 'force-static'
 
 export async function POST(request: Request) {
   if (resolveAuthMode(request) !== 'password') {

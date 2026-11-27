@@ -10,7 +10,7 @@ import { isArtifactShared } from '@/lib/scene-sharing'
 export const dynamic = 'force-static'
 
 export function generateStaticParams() {
-  return []
+  return [{ sha256: '0'.repeat(64) }]
 }
 
 export function OPTIONS(request: Request) {

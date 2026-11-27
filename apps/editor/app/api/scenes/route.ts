@@ -6,7 +6,7 @@ import { getSceneOperations } from '@/lib/scene-store-server'
 import { sceneThumbnailUrl } from '@/lib/scene-thumbnails'
 import { sessionPrincipal } from '@/lib/self-host-auth'
 
-export const dynamic = 'force-dynamic'
+export const dynamic = 'force-static'
 
 const createSceneSchema = z.object({
   id: z.string().min(1).max(64).optional(),
